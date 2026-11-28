@@ -1,0 +1,11 @@
+bot/.env
+venv/
+__pycache__/
+*.pyc
+.idea/
+bot/chroma_db/
+~$*.pptx
+*.aux
+*.log
+*.toc
+*.out
