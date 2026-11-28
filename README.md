@@ -19,7 +19,6 @@
 | Bùi Quang Chiến | 23001837 | Phần 3: Hệ thống chatbot | LLM, RAG, truy xuất và luồng xử lý (slide 17–23) |
 | Nguyễn Anh Đức | 23001865 | Phần 4: Đánh giá và demo | Kết quả thực nghiệm, trình diễn, kết luận (slide 24–35) |
 
-Mã nguồn và tài liệu được điều chỉnh từ [dự án FoodChatbot gốc](https://github.com/HaianCao/FoodChatbot). Bảng trên phân công **thuyết trình**, không phải tác giả của mã nguồn gốc.
 
 ---
 
