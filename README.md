@@ -6,18 +6,17 @@
 - **📅 Học kỳ:** Học kỳ 1 - 2026-2027
 - **🏫 Trường:** VNU-HUS (Đại học Quốc gia Hà Nội - Trường Đại học Khoa học Tự nhiên)
 - **📝 Tiêu đề:** Chatbot ẩm thực
-- **📄 Báo cáo PDF:** [Xem báo cáo](https://github.com/GNOK05/FoodChatbot/blob/main/LaTeX%20Template/main-vi.pdf)
-- **🖥️ Slide thuyết trình:** [Xem slide](https://github.com/GNOK05/FoodChatbot/blob/main/slide.pptx)
-- **📂 Kho lưu trữ:** [GNOK05/FoodChatbot](https://github.com/GNOK05/FoodChatbot)
+- **📄 Báo cáo PDF:** [Xem báo cáo](LaTeX%20Template/main-vi.pdf)
+- **🖥️ Slide thuyết trình:** [Xem slide](slide.pptx)
 
 **👥 Thành viên nhóm:**
 
 | 👤 Họ và tên | 🆔 Mã sinh viên | 🎤 Phần thuyết trình | Nội dung |
 | --- | --- | --- | --- |
-| Lê Khả Dũng | 23001847 | Phần 1: Giới thiệu và tổng quan | Bài toán, mục tiêu, kiến trúc tổng thể (slide 1–10) |
-| Vũ Thành Công | 23001839 | Phần 2: Xử lý dữ liệu | Thu thập, tiền xử lý, ChromaDB (slide 11–16) |
-| Bùi Quang Chiến | 23001837 | Phần 3: Hệ thống chatbot | LLM, RAG, truy xuất và luồng xử lý (slide 17–23) |
-| Nguyễn Anh Đức | 23001865 | Phần 4: Đánh giá và demo | Kết quả thực nghiệm, trình diễn, kết luận (slide 24–35) |
+| Lê Khả Dũng | 23001847 | Phần 1: Giới thiệu và tổng quan | Bài toán, mục tiêu, kiến trúc tổng thể |
+| Vũ Thành Công | 23001839 | Phần 2: Xử lý dữ liệu | Thu thập, tiền xử lý, ChromaDB |
+| Bùi Quang Chiến | 23001837 | Phần 3: Hệ thống chatbot | LLM, RAG, truy xuất và luồng xử lý |
+| Nguyễn Anh Đức | 23001865 | Phần 4: Đánh giá và demo | Kết quả thực nghiệm, trình diễn, kết luận |
 
 
 ---

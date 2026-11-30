@@ -41,7 +41,7 @@ crawler
 ```
 
 ## Quy trình và Cách chạy
-Sau khi đã thiết lập xong môi trường ảo (Hướng dẫn tại https://github.com/GNOK05/FoodChatbot/blob/main/README.md)
+Sau khi đã thiết lập xong môi trường ảo (xem hướng dẫn trong [README chính](../README.md))
 
 ```bash
 cd crawler

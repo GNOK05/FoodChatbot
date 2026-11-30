@@ -53,7 +53,7 @@ GEMINI_API_KEY="API_KEY_HERE"
 - Sau khi tạo xong sẽ có phần API Key, sao chép giá trị này vào `API_KEY_HERE`
 
 ### 2. Chạy ứng dụng
-Sau khi đã thiết lập xong môi trường ảo (Hướng dẫn tại https://github.com/GNOK05/FoodChatbot/blob/main/README.md)
+Sau khi đã thiết lập xong môi trường ảo (xem hướng dẫn trong [README chính](../README.md))
 
 ```bash
 cd bot

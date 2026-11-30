@@ -27,7 +27,7 @@ preprocessing/
 ```
 
 ## 🚀 Hướng dẫn sử dụng
-Sau khi đã thiết lập xong môi trường ảo (Hướng dẫn tại https://github.com/GNOK05/FoodChatbot/blob/main/README.md)
+Sau khi đã thiết lập xong môi trường ảo (xem hướng dẫn trong [README chính](../README.md))
 
 ### 1. Chuẩn bị dữ liệu đầu vào
 

@@ -10,10 +10,10 @@ Chatbot ẩm thực
 
 | 👤 Họ và tên 🧑‍🎓 | 🆔 Mã sinh viên 🧾 | 🎤 Phần thuyết trình |
 | --------------- | ------------------ | -------------------- |
-| Lê Khả Dũng | 23001847 | Giới thiệu và tổng quan (slide 1–10) |
-| Vũ Thành Công | 23001839 | Xử lý dữ liệu (slide 11–16) |
-| Bùi Quang Chiến | 23001837 | Hệ thống chatbot (slide 17–23) |
-| Nguyễn Anh Đức | 23001865 | Đánh giá và demo (slide 24–35) |
+| Lê Khả Dũng | 23001847 | Giới thiệu và tổng quan |
+| Vũ Thành Công | 23001839 | Xử lý dữ liệu |
+| Bùi Quang Chiến | 23001837 | Hệ thống chatbot |
+| Nguyễn Anh Đức | 23001865 | Đánh giá và demo |
 
 ### 🗒️ Tóm tắt
 
