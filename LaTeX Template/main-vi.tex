@@ -510,75 +510,19 @@ thống nhất), sau đó sinh phản hồi bằng ngôn ngữ
 người dùng. Việc này tối ưu hóa độ tương đồng 
 ngữ nghĩa khi nhúng và truy xuất.
 
-\paragraph{Cải tiến kiến trúc trong Gemini 2.5 Flash-Lite\cite{gemini_2.5}}
-Khác với kiến trúc Transformer 
-tiêu chuẩn (Dense Transformer) nêu trên, mô hình 
-Gemini 2.5 Flash-Lite tích hợp các kỹ thuật tối 
-ưu hóa hiện đại nhằm cân bằng giữa hiệu năng tính 
-toán và khả năng suy luận, đặc biệt phù 
-hợp cho các hệ thống yêu cầu độ trễ thấp:
+\paragraph{Mô hình Gemini được sử dụng trong ứng dụng}
+Mã nguồn hiện đặt cả \texttt{DEFAULT\_MODEL} và \texttt{ADVANCED\_MODEL}
+trong \texttt{bot/src/chatbotfood/gemini\_client.py} là
+\texttt{gemini-3.5-flash-lite}. Ngày 01/12/2026, lệnh gọi thử
+\texttt{generate\_content} với khóa API hợp lệ đã trả về
+\texttt{model\_version = gemini-3.5-flash-lite}. Vì vậy, đây là tên
+mô hình đã được xác nhận cho cấu hình demo tại thời điểm kiểm tra.
 
-\textbf{1. Mixture-of-Experts (MoE) thưa\cite{gemini_1.5}:} 
-Thay vì kích hoạt toàn bộ tham số mạng cho mỗi 
-token, hệ thống sử dụng kiến trúc MoE thưa 
-(Sparse MoE). Mỗi lớp Feed-Forward bao gồm tập 
-hợp các "chuyên gia" (experts) 
-$\{E_1, \dots, E_N\}$. Một mạng Gating 
-$G(x)$ sẽ chọn ra top-k chuyên gia phù hợp 
-nhất cho đầu vào $x$:
-\[
-y = \sum_{i \in \text{Top-k}(G(x))} G(x)_i \cdot E_i(x).
-\]
-Điều này giúp giảm chi phí tính toán tuyến tính 
-trong khi vẫn duy trì dung lượng bộ nhớ 
-(capacity) của một mô hình lớn.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{MOE.png}
-    \caption{Kiến trúc Mixture-of-Experts (MoE).\cite{moe}}
-\end{figure}
-
-\textbf{2. Grouped-Query Attention (GQA)\cite{gqa}:} 
-Để tối ưu hóa bộ nhớ KV-Cache trong quá trình 
-suy luận (inference), mô hình thay thế 
-Multi-Head Attention truyền thống bằng 
-Grouped-Query Attention. Số lượng đầu Key 
-($H_K$) và Value ($H_V$) ít hơn số lượng đầu 
-Query ($H_Q$) theo tỷ lệ $G = H_Q / H_K$. 
-Điều này giảm băng thông bộ nhớ cần thiết để 
-tải các ma trận $K, V$:
-\[
-\text{GQA}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_{H_Q}) W_O,
-\]
-trong đó mỗi nhóm $G$ queries chia sẻ chung một cặp đầu $k, v$.
-
-\textbf{3. Rotary Positional Embeddings (RoPE):} 
-Thay vì cộng vector vị trí tuyệt đối, Gemini 
-sử dụng mã hóa vị trí quay (RoPE) để bảo toàn 
-tốt hơn tính chất khoảng cách tương đối giữa 
-các token. Với vector $x$ tại vị trí $m$, phép 
-biến đổi được thực hiện bằng phép quay trong 
-không gian phức:
-\[
-f(x, m) = (x_1, x_2, \dots, x_d) \otimes (\cos m\theta, \cos m\theta, \dots),
-\]
-kết hợp với thành phần ảo để xoay vector, cho 
-phép mô hình ngoại suy tốt hơn trên các ngữ cảnh 
-dài (long-context extrapolation).
-
-\textbf{4. Hàm kích hoạt và Chuẩn hóa:} 
-Cải thiện tính ổn định hội tụ bằng cách thay 
-thế LayerNorm truyền thống bằng \textbf{RMSNorm} 
-(Root Mean Square Normalization) và sử dụng 
-hàm kích hoạt \textbf{SwiGLU} thay cho ReLU 
-trong các khối FFN:
-\[
-\text{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d} \sum_{i=1}^d x_i^2 + \epsilon}} \cdot \gamma,
-\]
-\[
-\text{SwiGLU}(x, W, V, W_2) = (\text{Swish}(xW) \otimes (xV)) W_2.
-\]
+Trong pipeline, Gemini viết lại truy vấn theo ngữ cảnh, trích xuất sở thích,
+dịch câu hỏi, sinh bộ lọc cho ChromaDB và tạo câu trả lời từ dữ liệu được
+truy xuất. ChromaDB xử lý lưu trữ và tìm kiếm vector bằng mô hình embedding
+riêng. Mã nguồn không huấn luyện lại Gemini và không cho phép kết luận về
+các chi tiết kiến trúc nội bộ của phiên bản mô hình này.
 
 \subsection{Vector Database và Nhúng từ}
 \label{subsec:vector-db-embedding}
@@ -1952,16 +1896,14 @@ Sự phân tách này đảm bảo:
 \subsection{Quản lý hội thoại và ngữ cảnh}
 \label{subsec:conversation_management}
 
-Mỗi phiên trò chuyện của người dùng được quản lý thông qua session của Flask. 
-Cơ chế này cho phép:
-\begin{itemize}
-    \item duy trì lịch sử hội thoại,
-    \item giữ ngữ cảnh xuyên suốt nhiều lượt hỏi--đáp,
-    \item hỗ trợ reset hội thoại khi cần.
-\end{itemize}
-
-Việc quản lý ngữ cảnh ở tầng backend giúp LLM không cần lưu trạng thái dài hạn, 
-giảm chi phí tính toán và tăng khả năng kiểm soát.
+Trong phiên bản demo, \texttt{server.py} tạo một đối tượng \texttt{Chatbot}
+dùng chung trong tiến trình Flask. Lịch sử hội thoại nằm trong
+\texttt{conversation\_buffer} và phiên chat Gemini của đối tượng này;
+ứng dụng chưa tách trạng thái theo từng người dùng bằng Flask session.
+Endpoint \texttt{/api/reset} xóa lịch sử và phiên chat Gemini dùng chung,
+nhưng hiện chưa xóa \texttt{user\_preferences}. Vì vậy, cơ chế này phù hợp
+cho demo một người dùng và cần được thiết kế lại trước khi phục vụ nhiều
+người dùng độc lập.
 
 \subsection{Thiết kế API và giao tiếp Frontend}
 \label{subsec:api_design}
@@ -1997,21 +1939,12 @@ một phiên làm việc mới mà không bị ảnh hưởng bởi ngữ cảnh
 \subsection{Đánh giá kiến trúc triển khai}
 \label{subsec:deployment_evaluation}
 
-Kiến trúc triển khai hiện tại đáp ứng tốt các yêu cầu của hệ thống FoodChatbot:
-\begin{itemize}
-    \item dễ triển khai trên môi trường local và server,
-    \item phù hợp cho thử nghiệm và mở rộng,
-    \item đủ linh hoạt để tích hợp thêm các mô hình hoặc dịch vụ bên ngoài.
-\end{itemize}
-
-Tuy nhiên, trong các kịch bản mở rộng quy mô lớn, hệ thống có thể được cải tiến 
-bằng cách:
-\begin{itemize}
-    \item tách backend thành các service độc lập,
-    \item bổ sung cơ chế xác thực và phân quyền,
-    \item triển khai caching cho các truy vấn phổ biến.
-\end{itemize}
-
+Cấu hình Flask hiện dùng \texttt{debug=True}, lắng nghe trên
+\texttt{0.0.0.0} và đặt \texttt{app.secret\_key} bằng giá trị mẫu
+\texttt{your\_secret\_key}. Đây là cấu hình phục vụ demo cục bộ, chưa
+phù hợp triển khai production. Trước khi triển khai thực tế cần tắt debug,
+dùng khóa bí mật lấy từ biến môi trường, giới hạn truy cập phù hợp và tách
+trạng thái hội thoại theo từng người dùng.
 
 \begin{figure}[!h]
     \centering
@@ -2119,55 +2052,40 @@ cơ sở dữ liệu.
     \]
 \end{itemize}
 
-\paragraph{Độ chính xác tích lũy (Cumulative accuracy)}
+\paragraph{Điểm chính xác tích lũy (Cumulative accuracy)}
 \begin{itemize}
-    \item Thang điểm: 1--10 
-    (1 = sai hoàn toàn, 10 = chính xác tuyệt đối).
-    \item Đánh giá dựa trên: độ chính xác của thông
-    tin trả lời so với dữ liệu trong cơ sở dữ liệu.
-    Đồng thời xét đến yếu tố đầy đủ, trọng tâm 
-    và không bịa đặt. Khả năng suy luận (cho phép
-    vượt ra ngoài phạm vi cơ sở dữ liệu nhẹ) để 
-    tạo ra thông tin
-    phù hợp với cá nhân người dùng cũng được xét đến. 
-    \item Với mỗi phiên $j$ và tại mốc $n$ lượt, 
-    định nghĩa:
-    \[
-    \text{acc}_{j,n} = \frac{\text{Tổng số câu trả lời đúng trong các lượt }1..n}{n}.
-    \]
-    \item Tổng hợp qua $S$ phiên, trung bình độ chính xác 
-    tích lũy tại mốc $n$ là:
+    \item Thang điểm: 1--10, do người đánh giá chấm theo mức độ khớp
+    với dữ liệu công thức, tính đầy đủ, đúng trọng tâm và mức độ tránh
+    bịa đặt thông tin.
+    \item Với phiên $j$ tại mốc $n$ lượt, ký hiệu
+    $\text{acc}_{j,n}$ là điểm chính xác tích lũy (1--10) được chấm
+    sau lượt $n$. Dữ liệu CSV chỉ lưu điểm ở các mốc 2, 5 và 10;
+    không lưu nhãn đúng/sai của từng câu trả lời.
+    \item Trung bình qua $S=30$ phiên tại mốc $n$ là:
     \[
     \text{Acc}_n = \frac{1}{S}\sum_{j=1}^{S} \text{acc}_{j,n}.
     \]
-    \item Độ lệch chuẩn của độ chính xác tại mốc $n$ là:
+    \item Độ lệch chuẩn mẫu tại mốc $n$ là:
     \[
     \sigma_{\text{Acc}_n} = \sqrt{\frac{1}{S-1}\sum_{j=1}^{S}(\text{acc}_{j,n} - \text{Acc}_n)^2}.
     \]
-    \item Trong đó, "câu trả lời đúng" được hiểu là: nội 
-    dung trả lời khớp (hoặc bao gồm) thông tin 
-    xác thực có trong cơ sở dữ liệu; đối với câu hỏi yêu 
-    cầu gợi ý danh sách, mỗi item gợi ý được 
-    kiểm tra riêng. Và "câu trả lời sai" được hiểu là
-    nội dung không có trong DB, sai trọng tâm
-    yêu cầu, bịa đặt thông tin, hoặc suy luận sai
-    dẫn đến cung cấp thông tin không hợp lý, gây hại
-    cho người dùng.
 \end{itemize}
 
-\paragraph{Độ chính xác one-shot}
+\paragraph{Điểm chính xác one-shot}
 \begin{itemize}
-    \item Với $M=100$ truy vấn độc lập, mỗi truy 
-    vấn $i$ được đánh giá độ chính xác dựa trên
-    thang điểm 1--10.  
+    \item Với $M=100$ truy vấn độc lập, $c_i$ là điểm chính xác
+    từ 1 đến 10 do người đánh giá chấm cho phản hồi thứ $i$.
+    \item Điểm chính xác trung bình one-shot là:
     \[
     \text{OneShotAcc} = \frac{1}{M}\sum_{i=1}^{M} c_i.
     \]
-    \item Độ lệch chuẩn của độ chính xác one-shot là:
+    \item Độ lệch chuẩn mẫu của các điểm là:
     \[
     \sigma_{\text{OneShotAcc}} = \sqrt{\frac{1}{M-1}\sum_{i=1}^{M}(c_i - \text{OneShotAcc})^2}.
     \]
-    \item Quy tắc quyết định đúng/sai tương tự như trên.
+    \item \texttt{OneShotAcc} là tên chỉ số trong báo cáo;
+    giá trị của nó là điểm trung bình thang 1--10, không phải tỷ lệ
+    câu trả lời đúng theo nhãn nhị phân.
 \end{itemize}
 
 \section{Kết quả}
@@ -2193,7 +2111,7 @@ cơ sở dữ liệu.
 \label{tab:multi-turn-eval-detail}
 \end{table}
 
-    \item \textbf{Độ chính xác one-shot}:  
+    \item \textbf{Điểm chính xác one-shot (thang 1--10)}:
     \[
     \text{OneShotAcc} = 7.6825
     \]
@@ -2204,84 +2122,29 @@ cơ sở dữ liệu.
 
 \subsection*{Phân tích chi tiết kết quả}
 
-\paragraph{1. Xu hướng thay đổi theo số lượt hội 
-thoại}
+Các giá trị trong bảng được tính lại từ \texttt{multi-turn.csv} (30 phiên)
+và \texttt{oneshot.csv} (100 truy vấn). Bộ dữ liệu đánh giá được kế thừa
+từ dự án gốc; không có bản ghi xác nhận mô hình đã dùng để thu thập các
+điểm này. Vì vậy, không diễn giải chúng là phép đo hiệu năng riêng của
+\texttt{gemini-3.5-flash-lite}.
 
-Dựa trên kết quả ở \ref{tab:multi-turn-eval-detail}, 
-có thể nhận thấy hai xu hướng khác biệt giữa hai 
-chỉ số đánh giá:
-
-\begin{itemize}
-    \item \textbf{Độ thiện cảm} ($\bar{L}_n$) 
-    tăng đều qua các mốc, từ 8.7667 ở mốc 2 lên 
-    8.6917 ở mốc 5 và đạt 9.0167 ở mốc 10.  
-    Điều này cho thấy khi hội thoại kéo dài, 
-    chatbot tạo ra cảm giác tự nhiên và thân
-     thiện hơn với người dùng. Lượng ngữ cảnh 
-     tích lũy giúp hệ thống duy trì phong cách 
-     trả lời ổn định và phù hợp với kỳ vọng 
-     của người dùng.
-
-    \item \textbf{Độ chính xác} ($\text{Acc}_n$) 
-    lại thể hiện xu hướng không tăng tuyến tính:  
-    \[
-    8.6583\ (\text{mốc 2}) \rightarrow 8.1833\ (\text{mốc 5}) \rightarrow 8.5667\ (\text{mốc 10})
-    \]
-    Kết quả này cho thấy độ chính xác 
-    giảm rõ rệt tại mốc 5 nhưng tăng trở lại ở 
-    mốc 10, dù vẫn chưa bằng mức ban đầu (mốc 2).  
-    Xu hướng dao động này phản ánh rằng hiệu 
-    quả truy vấn của hệ thống phụ thuộc mạnh 
-    vào chất lượng và mức độ rõ ràng của ngữ 
-    cảnh hội thoại.
-\end{itemize}
-
-\paragraph{Giải thích chi tiết cho xu hướng này}
-
-\begin{itemize}
-    \item \textbf{Ngữ cảnh phức tạp có thể gây 
-    nhiễu retrieval}:  
-    Khi số lượt hội thoại tăng, người dùng có 
-    xu hướng mô tả dài hơn, chứa nhiều tham 
-    chiếu hoặc điều kiện ràng buộc.  
-    Tại mốc 5, lượng ngữ cảnh chưa đủ ổn định 
-    nhưng lại đủ dài để tạo nhiễu, khiến module 
-    rewrite và retrieval hoạt động kém tối ưu.
-
-    \item \textbf{Hiệu ứng tích lũy ngữ cảnh ở 
-    mốc 10}:  
-    Tại mốc 10, thông tin đã được ổn định và làm 
-    rõ. Chatbot có thể sử dụng ngữ cảnh để rút 
-    ra mục đích người dùng chính xác hơn, nhờ 
-    đó điểm chính xác tăng trở lại.
-
-    \item \textbf{Độ thiện cảm tăng nhờ khả năng 
-    thích ứng phong cách hội thoại}:  
-    Các mô hình LLM thường tối ưu tốt trong việc 
-    duy trì phong cách giao tiếp nhất quán. 
-    Khi lượng ngữ cảnh tăng, mô hình có thể tạo 
-    ra các câu trả lời tự nhiên, mềm mại và phù 
-    hợp hơn với phong cách người dùng, dẫn đến 
-    điểm thiện cảm tăng đều.
-
-    \item \textbf{Dữ liệu và cấu trúc DB giới 
-    hạn độ chính xác tuyệt đối}:  
-    Nếu người dùng yêu cầu các thông tin không 
-    có sẵn trong DB hoặc đặt câu hỏi với cấu 
-    trúc không điển hình, độ chính xác sẽ bị 
-    giảm. Điều này ảnh hưởng rõ nhất ở mốc 5.
-\end{itemize}
+\paragraph{1. Xu hướng theo số lượt hội thoại}
+Độ thiện cảm trung bình là 8.7667 ở mốc 2, giảm nhẹ còn 8.6917 ở mốc 5,
+rồi tăng lên mức cao nhất 9.0167 ở mốc 10. Đây không phải xu hướng tăng
+đều. Điểm chính xác tích lũy trung bình lần lượt là 8.6583, 8.1833 và
+8.5667: giảm tại mốc 5 rồi hồi phục ở mốc 10, nhưng vẫn thấp hơn mốc 2.
+Chỉ từ ba mốc này chưa thể kết luận nguyên nhân của biến động.
 
 \paragraph{2. So sánh One-shot và Multi-turn}
 
-One-shot accuracy được ghi nhận là:
+Điểm chính xác trung bình one-shot được ghi nhận là:
 \[
 \text{OneShotAcc} = 7.6825, \qquad \sigma_{\text{OneShotAcc}} = 0.7478
 \]
 
-Kết quả này thấp hơn toàn bộ các mốc multi-turn, 
+Điểm này thấp hơn điểm trung bình ở các mốc multi-turn,
 bao gồm cả mốc thấp nhất (mốc 5).  
-Điều này có thể giải thích bởi:
+Hai kịch bản có cách chấm và ngữ cảnh khác nhau; các khả năng sau cần được kiểm chứng thêm:
 
 \begin{itemize}
     \item \textbf{Thiếu ngữ cảnh}: one-shot yêu 
@@ -2301,7 +2164,7 @@ bao gồm cả mốc thấp nhất (mốc 5).
 
 \paragraph{3. Phân tích lỗi (Error Analysis)}
 
-Dựa trên quan sát của 100 phiên thử nghiệm, 
+Dựa trên quan sát của 100 truy vấn one-shot,
 các lỗi xuất hiện có thể được phân loại thành 
 các nhóm:
 
@@ -2522,19 +2385,15 @@ sau đó chuyển thành không gian nhúng
 (embedding space) để thực hiện tìm kiếm ngữ 
 nghĩa hiệu quả.
 
-Kết quả thực nghiệm cho thấy hệ thống đạt chất 
-lượng tốt, đặc biệt trong bối cảnh hội thoại 
-nhiều lượt. Độ thiện cảm (likability) tăng dần 
-khi số lượt hội thoại tăng, phản ánh khả năng 
-thích nghi ngữ cảnh và phong cách trò chuyện 
-của mô hình. Độ chính xác tích lũy của các câu 
-trả lời cũng tăng đáng kể, nhờ cơ chế lưu trữ 
-ngữ cảnh và khai thác thông tin đã được tích 
-luỹ trong phiên hội thoại. Ngoài ra, hệ thống 
-thể hiện khả năng phân tích yêu cầu phức tạp 
-về dinh dưỡng, sức khỏe, các thành phần cần 
-tránh (allergens), và hỗ trợ người dùng bằng 
-nhiều ngôn ngữ.
+Kết quả trong các tệp CSV kế thừa cho thấy độ thiện cảm trung bình
+ở các mốc 2, 5 và 10 lần lượt là 8.7667, 8.6917 và 9.0167:
+giảm nhẹ ở mốc 5 rồi tăng lên mức cao nhất ở mốc 10.
+Điểm chính xác tích lũy trung bình lần lượt là 8.6583, 8.1833
+và 8.5667: giảm rồi hồi phục một phần. Điểm chính xác trung bình
+one-shot là 7.6825 trên thang 1--10 do người đánh giá chấm;
+đây không phải tỷ lệ đúng nhị phân. Chưa có thông tin xác nhận
+mô hình được dùng khi thu thập các điểm này, nên không thể dùng
+chúng để khẳng định hiệu năng của phiên bản Gemini đang cấu hình.
 
 Mặc dù vậy, hệ thống vẫn tồn tại một số hạn chế 
 như quy mô dữ liệu nhỏ, tính đa dạng ẩm thực 
@@ -2601,16 +2460,11 @@ vấn thực đơn, gợi ý dinh dưỡng, hỗ trợ người
 % \chapter*{Tài liệu tham khảo}
 \addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 % Sử dụng BibTeX hoặc môi trường thebibliography nếu cần
-\begin{thebibliography}{9}
+\begin{thebibliography}{4}
 \bibitem{transformer} Vaswani Ashish, ``Attention Is All You Need,'' \doi{10.48550/arXiv.1706.03762}
 \bibitem{self_attention} The ML Tech Lead!, ``Understanding the Self-Attention Mechanism in 8 min'', \url{www.youtube.com/watch?v=W28LfOld44Y}
 \bibitem{multihead_attention} The ML Tech Lead!, ``The Multi-head Attention Mechanism Explained!'', \url{www.youtube.com/watch?v=W6s9i02EiR0&t=34s}
 \bibitem{nlp_book} Dan Jurafsky and James H. Martin, ``Speech and Language Processing,'' 3rd Edition, Draft, 2023. \url{https://web.stanford.edu/~jurafsky/slp3/}
-\bibitem{gemini_1.5} Google Research, ``Gemini 1.5 Technical Report,'' \doi{10.48550/arXiv.2403.05530}
-\bibitem{gemini_2.5} Google Research, ``Gemini 2.5 Technical Report,'' \doi{10.48550/arXiv.2507.06261}
-\bibitem{gqa} Google Research, ``GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints,'' \doi{10.48550/arXiv.2305.13245}
-\bibitem{moe} Omar Sanseviero, Lewis Tunstall, Philipp Schmid,
-Sourab Mangrulkar, Younes Belkada and Pedro Cuenca, ``Mixture of Experts Explained,'' \url{https://huggingface.co/blog/moe}
 \end{thebibliography}
 
 % Phụ lục (Tùy chọn)
