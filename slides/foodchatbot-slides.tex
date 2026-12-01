@@ -1,6 +1,7 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \usepackage{fontspec}
 \usepackage{amsmath,amssymb,booktabs,array,graphicx,tikz,pgfplots}
+\graphicspath{{./}{../LaTeX Template/}}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 \pgfplotsset{compat=1.18}
 \setsansfont{Arial}
@@ -59,7 +60,7 @@
 \fill[teal] ($(current page.north east)+(-4.1,0)$) -- (current page.north east) -- (current page.south east) -- ($(current page.south east)+(-2.6,0)$) -- cycle;
 \fill[lime] ($(current page.south east)+(-1.1,0)$) circle (2.6cm);
 \end{tikzpicture}
-\vspace{.25cm}\includegraphics[height=1.35cm]{../LaTeX Template/HUS.png}\par\vspace{.75cm}
+\vspace{.25cm}\includegraphics[height=1.35cm]{HUS.png}\par\vspace{.75cm}
 {\color{lime}\large MAT1206E · NHẬP MÔN TRÍ TUỆ NHÂN TẠO}\par\vspace{.22cm}
 {\color{white}\fontsize{31}{35}\selectfont\bfseries FOODCHATBOT}\par\vspace{.17cm}
 {\color{white}\Large Trợ lý ẩm thực dựa trên RAG và Gemini}\par\vspace{.7cm}
@@ -351,7 +352,7 @@ Vai trò Gemini & Sinh toàn bộ từ câu hỏi & Diễn giải câu hỏi và
 % 21
 \begin{frame}{Giao diện chat của dự án}
 \eyebrow{Ảnh chụp giao diện trong repository}
-\begin{center}\includegraphics[height=5.25cm,keepaspectratio]{../LaTeX Template/fe_chatbot.jpg}\end{center}
+\begin{center}\includegraphics[height=5.25cm,keepaspectratio]{fe_chatbot.jpg}\end{center}
 \end{frame}
 
 % 22
