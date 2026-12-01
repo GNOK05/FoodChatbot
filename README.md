@@ -7,7 +7,7 @@
 - **🏫 Trường:** VNU-HUS (Đại học Quốc gia Hà Nội - Trường Đại học Khoa học Tự nhiên)
 - **📝 Tiêu đề:** Chatbot ẩm thực
 - **📄 Báo cáo PDF:** [Xem báo cáo](LaTeX%20Template/main-vi.pdf)
-- **🖥️ Slide thuyết trình:** [Xem slide](slide.pptx)
+- **🖥️ Slide thuyết trình:** [Xem PDF 28 trang](slides/foodchatbot-slides.pdf) · [Mã nguồn LaTeX](slides/foodchatbot-slides.tex)
 
 **👥 Thành viên nhóm:**
 
@@ -63,7 +63,8 @@ FoodChatbot/
 │   ├── src/web/         # Trang web để chat
 |   └── main.py          # File chính chạy chatbot
 ├── LaTeX Template/      # Mẫu báo cáo
-├── slide.pptx           # Slide báo cáo
+├── slides/              # Slide mới: mã LaTeX và PDF 28 trang
+├── slide.pptx           # Slide PowerPoint cũ
 ├── multi-turn.csv       # Kết quả thực nghiệm multi-turn
 ├── oneshot.csv          # Kết quả thực nghiệm oneshot
 ├── Proposed Topic Template.md 

@@ -1,0 +1,435 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\pgfplotsset{compat=1.18}
+\setsansfont{Arial}
+\setmainfont{Arial}
+\setmonofont{Menlo}
+\definecolor{navy}{HTML}{14283E}
+\definecolor{ink}{HTML}{24364A}
+\definecolor{teal}{HTML}{147D78}
+\definecolor{lime}{HTML}{C6DD94}
+\definecolor{cream}{HTML}{F8F6F0}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{line}{HTML}{DFE6E8}
+\definecolor{orange}{HTML}{E7A64F}
+\setbeamercolor{normal text}{fg=ink,bg=cream}
+\setbeamercolor{frametitle}{fg=navy,bg=cream}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{block title}{fg=white,bg=teal}
+\setbeamercolor{block body}{fg=ink,bg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{teal}\raisebox{.2ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\color{teal}\tiny$\bullet$}
+\setbeamertemplate{frametitle}{\vskip.28cm\hspace{.48cm}\insertframetitle\par\vskip-.08cm\hspace{.48cm}{\color{teal}\rule{1.0cm}{1.5pt}}\vskip.13cm}
+\setbeamertemplate{footline}{\leavevmode\hbox{\begin{beamercolorbox}[wd=.78\paperwidth,ht=.38cm,dp=.16cm,leftskip=.48cm]{normal text}\color{muted}\scriptsize FOODCHATBOT \quad MAT1206E \quad VNU-HUS\end{beamercolorbox}\begin{beamercolorbox}[wd=.22\paperwidth,ht=.38cm,dp=.16cm,rightskip=.48cm plus1fil]{normal text}\hfill\color{teal}\scriptsize\insertframenumber\,/\,28\end{beamercolorbox}}}
+\setbeamersize{text margin left=.55cm,text margin right=.55cm}
+\newcommand{\eyebrow}[1]{{\color{teal}\bfseries\scriptsize\MakeUppercase{#1}}\par\vspace{.13cm}}
+\newcommand{\lead}[1]{{\color{navy}\Large\bfseries #1}\par\vspace{.25cm}}
+\newcommand{\pill}[1]{\tikz[baseline=(n.base)]\node[fill=lime!35,rounded corners=4pt,inner xsep=7pt,inner ysep=4pt] (n) {\scriptsize\bfseries\color{teal}#1};}
+\newcommand{\metric}[3]{\begin{tikzpicture}\node[draw=line,fill=white,rounded corners=7pt,minimum width=3.55cm,minimum height=1.55cm,align=center] {\color{teal}\LARGE\bfseries #1\\[-1pt]\color{navy}\scriptsize\bfseries #2\\[-1pt]\color{muted}\tiny #3};\end{tikzpicture}}
+\newcommand{\stepbox}[3]{\node[draw=line,fill=white,rounded corners=6pt,align=center,minimum width=#3,minimum height=1cm] (#1) {#2};}
+\begin{document}
+
+% 01
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[navy] (current page.south west) rectangle (current page.north east);
+\fill[teal] ($(current page.north east)+(-4.1,0)$) -- (current page.north east) -- (current page.south east) -- ($(current page.south east)+(-2.6,0)$) -- cycle;
+\fill[lime] ($(current page.south east)+(-1.1,0)$) circle (2.6cm);
+\end{tikzpicture}
+\vspace{.25cm}\includegraphics[height=1.35cm]{../LaTeX Template/HUS.png}\par\vspace{.75cm}
+{\color{lime}\large MAT1206E · NHẬP MÔN TRÍ TUỆ NHÂN TẠO}\par\vspace{.22cm}
+{\color{white}\fontsize{31}{35}\selectfont\bfseries FOODCHATBOT}\par\vspace{.17cm}
+{\color{white}\Large Trợ lý ẩm thực dựa trên RAG và Gemini}\par\vspace{.7cm}
+{\color{white}\normalsize Nhóm sinh viên · VNU-HUS · Học kỳ I, 2026–2027}
+\end{frame}
+
+% 02
+\begin{frame}{Lộ trình trình bày}
+\eyebrow{Bốn phần · Bốn người trình bày}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{01 · Bài toán và giải pháp}\small Nhu cầu người dùng, mục tiêu, RAG so với LLM thuần.\\\vspace{.2cm}\textbf{Lê Khả Dũng} · trang 1–7\end{block}
+\begin{block}{02 · Dữ liệu và truy xuất}\small Thu thập 3.334 công thức, chuẩn hóa, vector hóa.\\\vspace{.2cm}\textbf{Vũ Thành Công} · trang 8–14\end{block}
+\column{.48\textwidth}
+\begin{block}{03 · Chatbot và giao diện}\small Luồng xử lý hội thoại, Gemini, Flask, minh họa giao diện.\\\vspace{.2cm}\textbf{Bùi Quang Chiến} · trang 15–21\end{block}
+\begin{block}{04 · Thực nghiệm và kết luận}\small Thiết kế đánh giá, số liệu, giới hạn và hướng phát triển.\\\vspace{.2cm}\textbf{Nguyễn Anh Đức} · trang 22–28\end{block}
+\end{columns}
+\end{frame}
+
+% 03
+\begin{frame}{Nhóm thực hiện}
+\eyebrow{Phân công thuyết trình}
+\vspace{.25cm}
+\begin{tabular}{@{}p{.31\textwidth}p{.16\textwidth}p{.41\textwidth}@{}}
+\toprule
+\textbf{Thành viên} & \textbf{Mã SV} & \textbf{Phụ trách}\\\midrule
+Lê Khả Dũng & 23001847 & Bài toán, mục tiêu, giải pháp tổng thể\\[.23cm]
+Vũ Thành Công & 23001839 & Nguồn dữ liệu, tiền xử lý, truy xuất\\[.23cm]
+Bùi Quang Chiến & 23001837 & Kiến trúc chatbot, luồng xử lý, giao diện\\[.23cm]
+Nguyễn Anh Đức & 23001865 & Thiết kế đánh giá, kết quả, kết luận\\\bottomrule
+\end{tabular}
+\vspace{.42cm}\pill{28 trang} \hspace{.12cm}\pill{7 trang / thành viên} \hspace{.12cm}\pill{Một luồng kể chuyện thống nhất}
+\end{frame}
+
+% 04
+\begin{frame}{Bài toán: tìm đúng món, giải thích dễ hiểu}
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\lead{Người dùng thường hỏi bằng ngôn ngữ tự nhiên}
+\begin{itemize}\setlength\itemsep{.17cm}
+\item “Tối nay có món gì với gà và nấm?”
+\item “Mình muốn món ít calo, nấu dưới 30 phút.”
+\item “Nếu không có sữa, thay bằng gì?”
+\end{itemize}
+\column{.4\textwidth}
+\begin{block}{Thách thức}\small Công thức nằm rải rác; từ khóa không diễn tả đủ sở thích, nguyên liệu và ràng buộc.\end{block}
+\begin{block}{Cơ hội}\small Kết hợp dữ liệu công thức có cấu trúc với khả năng đối thoại của mô hình ngôn ngữ.\end{block}
+\end{columns}
+\end{frame}
+
+% 05
+\begin{frame}{Mục tiêu hệ thống}
+\vspace{.25cm}
+\begin{columns}[T,onlytextwidth]
+\column{.32\textwidth}\metric{01}{Tìm món phù hợp}{nguyên liệu · sở thích}
+\column{.32\textwidth}\metric{02}{Giải thích công thức}{bước nấu · dinh dưỡng}
+\column{.32\textwidth}\metric{03}{Duy trì hội thoại}{ghi nhớ sở thích}
+\end{columns}
+\vspace{.48cm}
+\begin{block}{Phạm vi bản demo}\small Chatbot web trả lời bằng tiếng Việt, truy xuất công thức từ kho dữ liệu đã xử lý và dùng Gemini để tạo câu trả lời.\end{block}
+\end{frame}
+
+% 06
+\begin{frame}{Giải pháp: RAG cho tư vấn ẩm thực}
+\eyebrow{Retrieval-Augmented Generation}
+\begin{center}
+\begin{tikzpicture}[node distance=.4cm,>=Stealth]
+\node[draw=line,fill=white,rounded corners=6pt,minimum width=2.1cm,minimum height=1cm,align=center] (q) {Câu hỏi\\người dùng};
+\path (q) ++(2.4,0) node[draw=line,fill=white,rounded corners=6pt,minimum width=2.1cm,minimum height=1cm,align=center] (r) {Truy xuất\\công thức};
+\path (r) ++(2.4,0) node[draw=line,fill=white,rounded corners=6pt,minimum width=2.1cm,minimum height=1cm,align=center] (c) {Ngữ cảnh\\liên quan};
+\path (c) ++(2.4,0) node[draw=line,fill=white,rounded corners=6pt,minimum width=2.1cm,minimum height=1cm,align=center] (g) {Gemini\\tạo phản hồi};
+\path (g) ++(2.4,0) node[draw=line,fill=white,rounded corners=6pt,minimum width=2.1cm,minimum height=1cm,align=center] (a) {Gợi ý và\\công thức};
+\foreach \x/\y in {q/r,r/c,c/g,g/a} \draw[->,teal,thick] (\x) -- (\y);
+\end{tikzpicture}
+\end{center}
+\vspace{.1cm}
+\begin{block}{Ý tưởng cốt lõi}\small Mô hình được cung cấp các công thức tìm thấy trước khi trả lời. Chất lượng phản hồi phụ thuộc đồng thời vào dữ liệu, truy xuất và sinh văn bản.\end{block}
+\end{frame}
+
+% 07
+\begin{frame}{RAG khác gì một LLM trả lời trực tiếp?}
+\eyebrow{Vị trí của dự án trong hệ sinh thái LLM}
+\begin{tabular}{@{}p{.26\textwidth}p{.33\textwidth}p{.33\textwidth}@{}}
+\toprule
+& \textbf{LLM trực tiếp} & \textbf{FoodChatbot (RAG)}\\\midrule
+Kiến thức công thức & Chủ yếu từ tham số mô hình & Truy xuất kho công thức của dự án\\[.22cm]
+Cập nhật dữ liệu & Phụ thuộc phiên bản mô hình & Có thể bổ sung công thức vào kho\\[.22cm]
+Khả năng kiểm tra & Khó lần theo nguồn cụ thể & Có URL nguồn trong bản ghi dữ liệu\\[.22cm]
+Vai trò Gemini & Sinh toàn bộ từ câu hỏi & Diễn giải câu hỏi và tổng hợp ngữ cảnh\\\bottomrule
+\end{tabular}
+\vspace{.3cm}\small\color{muted}Dự án không huấn luyện một mô hình nền tảng mới; giá trị nằm ở dữ liệu miền ẩm thực và luồng truy xuất–hội thoại.
+\end{frame}
+
+% 08
+\begin{frame}{Nguồn dữ liệu công thức}
+\eyebrow{Từ website đến kho dữ liệu có thể hỏi đáp}
+\vspace{.12cm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\metric{3.334}{Công thức đã xử lý}{bot/processed\_data.json}
+\vspace{.3cm}
+\begin{itemize}\setlength\itemsep{.14cm}
+\item Thu thập từ \texttt{therecipecritic.com}
+\item Mỗi bản ghi giữ URL gốc
+\item Dữ liệu tiếng Anh, giao diện hỏi đáp tiếng Việt
+\end{itemize}
+\column{.48\textwidth}
+\begin{block}{Chuỗi thu thập}\small Danh mục \(\rightarrow\) liên kết công thức \(\rightarrow\) nội dung chi tiết \(\rightarrow\) JSON đã xử lý.\end{block}
+\begin{block}{Các thư mục liên quan}\small \texttt{crawler/} chứa mã thu thập; \texttt{preprocessing/} làm sạch và chuẩn hóa dữ liệu.\end{block}
+\end{columns}
+\end{frame}
+
+% 09
+\begin{frame}{Một công thức gồm những gì?}
+\eyebrow{Lược đồ dữ liệu sau xử lý}
+\begin{center}
+\begin{tikzpicture}[node distance=.15cm]
+\node[draw=teal,fill=teal!9,rounded corners=8pt,minimum width=10.9cm,minimum height=3.75cm] (outer) {};
+\node[anchor=north west,font=\large\bfseries,text=navy] at ($(outer.north west)+(.35,-.25)$) {Recipe record};
+\node[anchor=north west,text width=4.75cm,font=\small] at ($(outer.north west)+(.35,-.85)$) {\textbf{Summary}\\Tên và mô tả\\[.12cm]\textbf{Ingredients}\\Nguyên liệu, định lượng\\[.12cm]\textbf{Instructions}\\Các bước chế biến};
+\node[anchor=north west,text width=4.65cm,font=\small] at ($(outer.north west)+(5.7,-.85)$) {\textbf{Metadata}\\Thời gian và khẩu phần\\[.12cm]\textbf{Nutrition}\\Thông tin dinh dưỡng nếu có\\[.12cm]\textbf{URL / Comments}\\Nguồn công thức};
+\end{tikzpicture}
+\end{center}
+\small\color{muted}Chất lượng và độ đầy đủ từng trường phụ thuộc trang nguồn; cần kiểm tra trước khi tư vấn dinh dưỡng chính xác.
+\end{frame}
+
+% 10
+\begin{frame}{Tiền xử lý: từ trang web đến bản ghi sạch}
+\eyebrow{Pipeline dữ liệu}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=.55cm]
+\node[draw=line,fill=white,rounded corners=6pt,minimum width=2.35cm,minimum height=1.05cm,align=center] (a) {HTML\\công thức};
+\node[draw=line,fill=white,rounded corners=6pt,minimum width=2.35cm,minimum height=1.05cm,align=center,right=of a] (b) {Trích xuất\\trường dữ liệu};
+\node[draw=line,fill=white,rounded corners=6pt,minimum width=2.35cm,minimum height=1.05cm,align=center,right=of b] (c) {Làm sạch /\\chuẩn hóa};
+\node[draw=line,fill=white,rounded corners=6pt,minimum width=2.35cm,minimum height=1.05cm,align=center,right=of c] (d) {JSON\\đầu vào RAG};
+\foreach \x/\y in {a/b,b/c,c/d} \draw[->,teal,thick] (\x) -- (\y);
+\end{tikzpicture}
+\end{center}
+\vspace{.35cm}
+\begin{block}{Kết quả phục vụ truy xuất}\small Nội dung văn bản của công thức được ghép thành tài liệu có thể tìm kiếm; thời gian, dinh dưỡng, khẩu phần và URL được giữ làm metadata để lọc hoặc hiển thị.\end{block}
+\end{frame}
+
+% 11
+\begin{frame}{Chất lượng dữ liệu quyết định chất lượng gợi ý}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Điểm mạnh}\begin{itemize}\small\item Hàng nghìn công thức đa dạng\item Có cấu trúc nguyên liệu và bước nấu\item Có đường dẫn về trang gốc\end{itemize}\end{block}
+\column{.48\textwidth}
+\begin{block}{Giới hạn cần nêu rõ}\begin{itemize}\small\item Một nguồn web, thiên lệch ẩm thực tiếng Anh\item Trường dinh dưỡng không bảo đảm đầy đủ\item Nội dung website có thể thay đổi theo thời gian\end{itemize}\end{block}
+\end{columns}
+\vspace{.35cm}\pill{Nguồn dữ liệu là bối cảnh, không phải chân lý tuyệt đối}
+\end{frame}
+
+% 12
+\begin{frame}{Tìm kiếm ngữ nghĩa với ChromaDB}
+\eyebrow{Vector store}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\lead{Vì sao dùng embedding?}
+\small “Món gà nhanh” có thể gần với công thức “chicken skillet in 20 minutes” dù không trùng từ khóa.\vspace{.28cm}
+\begin{itemize}\small\item Văn bản công thức được biến thành vector\item ChromaDB lưu vector và metadata\item Truy vấn tìm các công thức gần về ý nghĩa\end{itemize}
+\column{.48\textwidth}
+\begin{tikzpicture}[scale=.9]
+\draw[->,muted] (0,0)--(5,0) node[right]{\scriptsize chiều 1};
+\draw[->,muted] (0,0)--(0,3.6) node[above]{\scriptsize chiều 2};
+\fill[orange] (1.25,2.5) circle (5pt) node[above left]{\scriptsize truy vấn};
+\fill[teal] (1.65,2.05) circle (4pt) node[right]{\scriptsize công thức A};
+\fill[teal] (2.0,2.7) circle (4pt) node[right]{\scriptsize công thức B};
+\fill[muted] (4.1,.7) circle (4pt) node[right]{\scriptsize công thức C};
+\draw[teal,dashed] (1.25,2.5) circle (1.3cm);
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+% 13
+\begin{frame}{Truy xuất có kết hợp bộ lọc}
+\eyebrow{Từ ý định người dùng đến danh sách công thức}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node[draw=line,fill=white,rounded corners=6pt,minimum width=2.15cm,minimum height=1.15cm,align=center] (q) at (0,0) {Câu hỏi\\tiếng Việt};
+\node[draw=line,fill=white,rounded corners=6pt,minimum width=2.15cm,minimum height=1.15cm,align=center] (u) at (2.65,0) {Diễn giải và\\dịch truy vấn};
+\node[draw=line,fill=white,rounded corners=6pt,minimum width=2.15cm,minimum height=1.15cm,align=center] (f) at (5.3,0) {Bộ lọc\\metadata};
+\node[draw=line,fill=white,rounded corners=6pt,minimum width=2.15cm,minimum height=1.15cm,align=center] (v) at (7.95,0) {Tìm kiếm\\vector};
+\node[draw=teal,fill=teal!10,rounded corners=6pt,minimum width=2.15cm,minimum height=1.15cm,align=center] (r) at (10.6,0) {Tối đa 10\\kết quả};
+\foreach \x/\y in {q/u,u/f,f/v,v/r} \draw[->,teal,thick] (\x)--(\y);
+\end{tikzpicture}
+\end{center}
+\vspace{.35cm}
+\begin{block}{Điểm cần nhớ khi trình bày}\small Hệ thống tìm công thức phù hợp trước khi nhờ Gemini diễn đạt. Bộ lọc hỗ trợ các ràng buộc có thể suy ra từ câu hỏi; không phải yêu cầu nào cũng có thể lọc chính xác.\end{block}
+\end{frame}
+
+% 14
+\begin{frame}{Ví dụ luồng truy xuất}
+\eyebrow{Ví dụ minh họa · không phải kết quả đo}
+\vspace{.1cm}
+\begin{columns}[T,onlytextwidth]
+\column{.42\textwidth}
+\begin{block}{Người dùng hỏi}\normalsize “Tôi có ức gà và nấm, muốn món làm nhanh cho hai người.”\end{block}
+\vspace{.2cm}\pill{gà} \pill{nấm} \pill{nhanh} \pill{2 khẩu phần}
+\column{.53\textwidth}
+\begin{block}{Hệ thống tìm gì?}\small Công thức chứa nguyên liệu liên quan, có thời gian chế biến phù hợp và khẩu phần có thể điều chỉnh.\end{block}
+\begin{block}{Hệ thống trả lời thế nào?}\small Nêu món đề xuất, lý do phù hợp, nguyên liệu và các bước chính; chỉ dùng thông tin có trong ngữ cảnh truy xuất.\end{block}
+\end{columns}
+\end{frame}
+
+% 15
+\begin{frame}{Kiến trúc chatbot}
+\eyebrow{Giao diện · điều phối · dữ liệu · mô hình}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node[draw=teal,fill=teal!12,rounded corners=7pt,minimum width=2.25cm,minimum height=.95cm,align=center] (web) at (0,1.1) {Web chat\\HTML / JS};
+\node[draw=line,fill=white,rounded corners=7pt,minimum width=2.25cm,minimum height=.95cm,align=center] (flask) at (3.15,1.1) {Flask API\\/api/chat};
+\node[draw=line,fill=white,rounded corners=7pt,minimum width=2.25cm,minimum height=.95cm,align=center] (chat) at (6.3,1.1) {Chatbot\\điều phối};
+\node[draw=line,fill=white,rounded corners=7pt,minimum width=2.25cm,minimum height=.95cm,align=center] (db) at (9.45,2.05) {ChromaDB\\công thức};
+\node[draw=line,fill=white,rounded corners=7pt,minimum width=2.25cm,minimum height=.95cm,align=center] (llm) at (9.45,.15) {Gemini API\\tạo phản hồi};
+\draw[<->,teal,thick] (web)--(flask);\draw[<->,teal,thick] (flask)--(chat);
+\draw[<->,teal,thick] (chat.east) -- (db.west);\draw[<->,teal,thick] (chat.east) -- (llm.west);
+\end{tikzpicture}
+\end{center}
+\vspace{.22cm}\small\color{muted}Mã chính: \texttt{bot/src/chatbotfood/chatbot.py}, \texttt{chroma\_manager.py}, \texttt{gemini\_client.py} và \texttt{server.py}.
+\end{frame}
+
+% 16
+\begin{frame}{Một lượt hỏi đáp diễn ra như thế nào?}
+\eyebrow{Luồng xử lý trong chatbot.py}
+\begin{enumerate}\setlength\itemsep{.21cm}
+\item \textbf{Nhận câu hỏi} và diễn giải theo ngữ cảnh hội thoại.
+\item \textbf{Rút trích sở thích / ràng buộc}; chuẩn bị truy vấn tiếng Anh cho dữ liệu nguồn.
+\item \textbf{Truy xuất} công thức từ ChromaDB, có thể kết hợp lọc metadata.
+\item \textbf{Tạo phản hồi} bằng Gemini dựa trên các công thức lấy được.
+\item \textbf{Diễn đạt về tiếng Việt} và trả lại giao diện chat.
+\end{enumerate}
+\end{frame}
+
+% 17
+\begin{frame}{Gemini đảm nhiệm những gì?}
+\eyebrow{Mô hình đang cấu hình và đã kiểm tra API: gemini-3.5-flash-lite}
+\vspace{.16cm}
+\begin{columns}[T,onlytextwidth]
+\column{.32\textwidth}\begin{block}{Hiểu câu hỏi}\small Viết lại truy vấn, nhận diện ý định và sở thích từ ngôn ngữ tự nhiên.\end{block}
+\column{.32\textwidth}\begin{block}{Kết nối ngôn ngữ}\small Hỗ trợ luồng hỏi bằng tiếng Việt với kho công thức tiếng Anh.\end{block}
+\column{.32\textwidth}\begin{block}{Soạn câu trả lời}\small Tổng hợp công thức được truy xuất thành gợi ý dễ đọc.\end{block}
+\end{columns}
+\vspace{.35cm}\small\color{muted}Tên model lấy từ \texttt{DEFAULT\_MODEL} trong mã và phản hồi \texttt{model\_version} của một lời gọi API trực tiếp. Số liệu đánh giá cũ không chứng minh được chúng được thu với đúng phiên bản này.
+\end{frame}
+
+% 18
+\begin{frame}{Giữ câu trả lời gắn với nguồn}
+\begin{columns}[T,onlytextwidth]
+\column{.52\textwidth}
+\lead{Ngữ cảnh truy xuất là “tài liệu mở” cho LLM}
+\begin{itemize}\setlength\itemsep{.17cm}
+\item Đưa công thức phù hợp vào prompt.
+\item Nêu nguyên liệu, bước làm và metadata khi có.
+\item Có thể dẫn người dùng đến URL gốc của công thức.
+\end{itemize}
+\column{.44\textwidth}
+\begin{block}{Giới hạn}\small RAG làm câu trả lời có cơ sở dữ liệu rõ hơn, nhưng không tự bảo đảm mọi chi tiết đều đúng. Cần kiểm tra thông tin nguồn, nhất là dinh dưỡng và thay thế nguyên liệu.\end{block}
+\end{columns}
+\end{frame}
+
+% 19
+\begin{frame}{Hội thoại nhiều lượt và cá nhân hóa}
+\eyebrow{Trạng thái hội thoại trong bản demo}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node[draw=line,fill=white,rounded corners=7pt,text width=3.1cm,minimum height=1.2cm,align=center] (a) at (0,0) {“Tôi không ăn cay.”};
+\node[draw=line,fill=white,rounded corners=7pt,text width=3.1cm,minimum height=1.2cm,align=center] (b) at (4,0) {Lưu sở thích\\không cay};
+\node[draw=teal,fill=teal!10,rounded corners=7pt,text width=3.1cm,minimum height=1.2cm,align=center] (c) at (8,0) {“Gợi ý món tối?”\\\small Ưu tiên món không cay};
+\draw[->,teal,thick] (a)--(b);\draw[->,teal,thick] (b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{.3cm}
+\begin{block}{Lưu ý kiến trúc}\small Trạng thái chatbot hiện nằm trong đối tượng dùng chung của server demo. Cần quản lý trạng thái riêng cho từng người dùng trước khi triển khai đa người dùng.\end{block}
+\end{frame}
+
+% 20
+\begin{frame}{Web API và triển khai demo}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{\texttt{POST /api/chat}}\small Nhận tin nhắn, chạy luồng RAG, trả phản hồi để hiển thị trong giao diện.\end{block}
+\begin{block}{\texttt{POST /api/reset}}\small Đặt lại phần trạng thái hội thoại theo cách triển khai hiện tại.\end{block}
+\column{.48\textwidth}
+\begin{block}{Stack triển khai}\small Python · Flask · ChromaDB · Gemini API · HTML/CSS/JavaScript.\end{block}
+\begin{block}{Cấu hình hiện tại}\small \texttt{debug=True} và secret key mẫu phù hợp chạy demo nội bộ; cần thay đổi khi đưa lên production.\end{block}
+\end{columns}
+\end{frame}
+
+% 21
+\begin{frame}{Giao diện chat của dự án}
+\eyebrow{Ảnh chụp giao diện trong repository}
+\begin{center}\includegraphics[height=5.25cm,keepaspectratio]{../LaTeX Template/fe_chatbot.jpg}\end{center}
+\end{frame}
+
+% 22
+\begin{frame}{Thiết kế đánh giá}
+\eyebrow{Hai tập kết quả có trong repository}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\metric{30}{Phiên nhiều lượt}{multi-turn.csv}
+\vspace{.2cm}
+\small Chấm độ thiện cảm và độ chính xác tại các mốc 2, 5, 10 lượt.
+\column{.48\textwidth}
+\metric{100}{Truy vấn một lượt}{oneshot.csv}
+\vspace{.2cm}
+\small Mỗi phản hồi nhận một điểm chính xác trên thang 1–10.
+\end{columns}
+\vspace{.35cm}
+\small\color{muted}Đây là điểm do người đánh giá chấm trong các CSV kế thừa từ dự án gốc; không có nhãn đúng/sai nhị phân hoặc hồ sơ chứng minh model đang cấu hình đã tạo ra các kết quả này.
+\end{frame}
+
+% 23
+\begin{frame}{Các chỉ số được tính như thế nào?}
+\eyebrow{Ký hiệu thống nhất với dữ liệu}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\begin{block}{Nhiều lượt · \(S=30\) phiên}
+\[\bar L_n=\frac{1}{S}\sum_{j=1}^{S}L_{j,n}\]
+\[\bar A_n=\frac{1}{S}\sum_{j=1}^{S}A_{j,n}\]
+\small \(n\in\{2,5,10\}\) là mốc lượt; \(j\) là phiên hội thoại.
+\end{block}
+\column{.49\textwidth}
+\begin{block}{Một lượt · \(M=100\) truy vấn}
+\[\bar c=\frac{1}{M}\sum_{i=1}^{M}c_i\]
+\[s_c=\sqrt{\frac{1}{M-1}\sum_{i=1}^{M}(c_i-\bar c)^2}\]
+\small \(c_i\) là điểm đánh giá 1–10, không phải nhãn 0/1.
+\end{block}
+\end{columns}
+\end{frame}
+
+% 24
+\begin{frame}{Kết quả nhiều lượt: hai xu hướng khác nhau}
+\eyebrow{Điểm trung bình trên thang 1–10 · S=30}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11.1cm,height=5.1cm,ymin=7.8,ymax=9.3,xmin=1.6,xmax=10.4,xtick={2,5,10},xlabel={Mốc lượt hội thoại},ylabel={Điểm trung bình},grid=major,grid style={line!70},legend style={at={(.5,-.22)},anchor=north,draw=none,fill=none,legend columns=2},axis line style={muted},tick style={muted}]
+\addplot[teal,very thick,mark=*,mark size=3pt] coordinates {(2,8.7667)(5,8.6917)(10,9.0167)};
+\addplot[orange,very thick,mark=square*,mark size=2.8pt] coordinates {(2,8.6583)(5,8.1833)(10,8.5667)};
+\legend{Độ thiện cảm,Điểm chính xác}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% 25
+\begin{frame}{Đọc đúng kết quả nhiều lượt}
+\begin{tabular}{@{}lccc@{}}\toprule
+\textbf{Chỉ số} & \textbf{Mốc 2} & \textbf{Mốc 5} & \textbf{Mốc 10}\\\midrule
+Độ thiện cảm & 8,7667 & 8,6917 & \textbf{9,0167}\\[.14cm]
+Độ lệch chuẩn thiện cảm & 0,3278 & 0,2516 & 0,2702\\[.14cm]
+Điểm chính xác & \textbf{8,6583} & 8,1833 & 8,5667\\[.14cm]
+Độ lệch chuẩn chính xác & 0,6581 & 0,4777 & 0,3212\\\bottomrule
+\end{tabular}
+\vspace{.4cm}
+\begin{block}{Cách diễn giải khi thuyết trình}\small Độ thiện cảm giảm nhẹ ở mốc 5 rồi tăng đến mức cao nhất ở mốc 10. Điểm chính xác cũng giảm ở mốc 5 và phục hồi một phần ở mốc 10; không có xu hướng tăng đều.\end{block}
+\end{frame}
+
+% 26
+\begin{frame}{Kết quả một lượt}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\vspace{.25cm}\metric{7,6825}{Điểm chính xác TB}{100 truy vấn · thang 1–10}
+\vspace{.32cm}\metric{0,7478}{Độ lệch chuẩn mẫu}{tính trên 100 điểm}
+\column{.48\textwidth}
+\begin{block}{Diễn giải chính xác}\small “One-shot accuracy” trong báo cáo là điểm chính xác trung bình do người đánh giá chấm cho từng phản hồi.\end{block}
+\begin{block}{Không suy ra từ số liệu này}\small Không thể nói hệ thống có 76,825\% câu trả lời đúng, vì dữ liệu không chứa nhãn đúng/sai nhị phân.\end{block}
+\end{columns}
+\end{frame}
+
+% 27
+\begin{frame}{Giới hạn và hướng phát triển}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Giới hạn hiện tại}\begin{itemize}\small\item Một nguồn dữ liệu công thức\item Đánh giá bằng điểm chủ quan, thiếu benchmark tái lập\item Trạng thái server dùng chung\item Cấu hình Flask phục vụ demo\end{itemize}\end{block}
+\column{.48\textwidth}
+\begin{block}{Ưu tiên tiếp theo}\begin{itemize}\small\item Mở rộng và kiểm định dữ liệu\item Đánh giá truy xuất và câu trả lời theo bộ mẫu cố định\item Quản lý phiên người dùng riêng\item Cấu hình production và kiểm soát khóa API\end{itemize}\end{block}
+\end{columns}
+\end{frame}
+
+% 28
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[navy] (current page.south west) rectangle (current page.north east);
+\fill[teal] ($(current page.south east)+(-3,0)$) -- (current page.south east) -- (current page.north east) -- ($(current page.north east)+(-1.1,0)$) -- cycle;
+\end{tikzpicture}
+\vspace{.55cm}
+{\color{lime}\large TỔNG KẾT}\par\vspace{.28cm}
+{\color{white}\fontsize{27}{32}\selectfont\bfseries Từ 3.334 công thức\par đến một trợ lý ẩm thực đối thoại}\par\vspace{.55cm}
+{\color{white}\large RAG giúp kết nối câu hỏi tự nhiên, dữ liệu công thức và Gemini.}\par\vspace{.42cm}
+{\color{white}\Large\bfseries Demo · Hỏi đáp}\par\vspace{.48cm}
+{\color{lime}\small Lê Khả Dũng · Vũ Thành Công · Bùi Quang Chiến · Nguyễn Anh Đức}
+\end{frame}
+\end{document}
